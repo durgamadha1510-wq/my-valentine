@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Valentine 💘</title>
+  <style>
+    :root{
+      --pink:#ff4d6d;
+      --bg1:#fff0f5;
+      --bg2:#ffe6ef;
+    }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .card{
+      width:min(92vw, 420px);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      text-align:center;
+      position:relative;
+      z-index:5;
+    }
+    h1{
+      margin: 10px 0 18px;
+      font-size: 34px;
+      color:#c2183a;
+      font-weight: 800;
+      line-height:1.1;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+    .names{
+      margin-top:6px;
+      font-size:15px;
+      color:#444;
+      font-weight:600;
+    }
+    .btns{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      margin:18px 0 10px;
+      position:relative;
+      height:52px;
+    }
+    button{
+      border:none;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      transition: transform .15s ease;
+      min-width: 120px;
+    }
+    button:active{ transform: scale(0.97); }
+
+    #yesBtn{
+      background: linear-gradient(135deg, #ff4d6d, #ff2d55);
+      color:white;
+    }
+    #noBtn{
+      background:#ffffff;
+      color:#222;
+      border:2px solid rgba(0,0,0,0.08);
+      position:absolute;
+      right:0;
+    }
+    .msg{
+      display:none;
+      margin-top:14px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,77,109,0.2);
+      font-size: 18px;
+      color:#222;
+      line-height:1.4;
+      font-weight:700;
+    }
+    .heart{
+      position:absolute;
+      width:16px;
+      height:16px;
+      transform: rotate(45deg);
+      background: var(--pink);
+      animation: floatUp linear forwards;
+      opacity:.85;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:16px;
+      height:16px;
+      background: var(--pink);
+      border-radius:50%;
+    }
+    .heart::before{ left:-8px; top:0; }
+    .heart::after{ top:-8px; left:0; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(0) rotate(45deg); }
+      to{ transform: translateY(-120vh) rotate(45deg); }
+    }
+
+    .footer{
+      margin-top:14px;
+      font-size:12px;
+      color:#666;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be<br/>my Valentine? 💘</h1>
+
+    <div class="names" id="namesLine"></div>
+
+    <div class="btns">
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div class="msg" id="msgBox"></div>
+
+    <div class="footer">Made with ❤️ by Durga</div>
+  </div>
+
+  <script>
+    // --- Get names from URL like ?from=Durga%20madhankumar&to=Madhankumar
+    const params = new URLSearchParams(window.location.search);
+    const from = params.get("from") || "Durga madhankumar";
+    const to   = params.get("to")   || "Madhankumar";
+
+    document.getElementById("namesLine").innerText = `${from} ➜ ${to}`;
+
+    // --- Message
+    const message =
+`Ennaikume enakku nee dha…
+Ennaikume na unakku dha…
+Idha yaaralayum maatha mudiyathu…
+password maathuna kooda 😄❤️`;
+
+    const msgBox = document.getElementById("msgBox");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+
+    yesBtn.addEventListener("click", () => {
+      msgBox.style.display = "block";
+      msgBox.innerText = message;
+      popHearts(25);
+    });
+
+    // --- No button escape
+    function moveNoButton(){
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+
+      const maxX = rect.width - noBtn.offsetWidth - 10;
+      const maxY = 120; // keep it near buttons
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = (70 + y) + "px";
+      noBtn.style.right = "auto";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); });
+
+    // --- Floating hearts background
+    function createHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.bottom = "-20px";
+      h.style.animationDuration = (4 + Math.random()*4) + "s";
+      h.style.opacity = (0.5 + Math.random()*0.5);
+      h.style.transform = `rotate(45deg) scale(${0.7 + Math.random()*1.2})`;
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 9000);
+    }
+    setInterval(createHeart, 450);
+
+    function popHearts(n){
+      for(let i=0;i<n;i++){
+        setTimeout(createHeart, i*40);
+      }
+    }
+  </script>
+
+</body>
+</html>
